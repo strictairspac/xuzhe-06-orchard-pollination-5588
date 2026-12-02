@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { meta } from '../core/workspace'
 import { groupNames, matchingRecords } from '../core/records'
 import { emptyRecord } from '../core/validation'
+import { resolvedDonors } from '../domain/corrections'
 import type { Item } from '../core/types'
 import { fields } from '../domain/records'
 import { Button } from '../library'
@@ -9,14 +10,17 @@ import { useWorkspace, workspace } from '../store'
 import SectionHead from '../components/SectionHead'
 import RecordTable from '../components/RecordTable'
 import RecordEditor from '../components/RecordEditor'
+import CorrectionIntake from '../components/CorrectionIntake'
+import CorrectionBoard from '../components/CorrectionBoard'
 
 export default function Records() {
-  const { items, role } = useWorkspace()
+  const { items, role, corrections, ratifications } = useWorkspace()
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState('')
   const [edited, setEdited] = useState<Item>()
   const editable = role === 'operator'
   const visible = matchingRecords(items, query, group)
+  const resolutions = resolvedDonors(items, corrections, ratifications)
 
   return <main>
     <SectionHead title={meta.modules[1]} hint="筛选本批资料。演算可直接引用这里的记录。">
@@ -31,6 +35,8 @@ export default function Records() {
       </div>
       <RecordTable items={visible} fields={fields} editable={editable} onEdit={setEdited} />
     </section>
+    <CorrectionIntake items={items} />
+    <CorrectionBoard resolutions={resolutions} role={role} onRatify={workspace.ratify} />
     {edited && editable && <RecordEditor source={edited} onSave={workspace.save} onRemove={workspace.remove} onClose={() => setEdited(undefined)} />}
   </main>
 }

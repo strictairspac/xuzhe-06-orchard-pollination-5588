@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { meta } from '../core/workspace'
 import { controls, scenarios } from '../domain/controls'
+import { correctedItems } from '../domain/corrections'
 import { useWorkspace, workspace } from '../store'
 import { Button } from '../library'
 import FieldInput from '../components/FieldInput'
@@ -10,7 +11,8 @@ import ScenarioPicker from '../components/ScenarioPicker'
 import SectionHead from '../components/SectionHead'
 
 export default function Workbench() {
-  const { items, role, runs } = useWorkspace()
+  const { items, role, runs, corrections, ratifications } = useWorkspace()
+  const corrected = correctedItems(items, corrections, ratifications)
   const [scenarioIndex, setScenario] = useState(0)
   const [values, setValues] = useState({ ...scenarios[0].values })
   const [excluded, setExcluded] = useState<string[]>([])
@@ -29,7 +31,7 @@ export default function Workbench() {
     <div className="work-grid">
       <form className="panel" noValidate onSubmit={event => {
         event.preventDefault()
-        setError(workspace.run(values, scenarios[scenarioIndex].name, items.filter(item => !excluded.includes(item.id)).map(item => item.id)))
+        setError(workspace.run(values, scenarios[scenarioIndex].name, corrected.filter(item => !excluded.includes(item.id)).map(item => item.id)))
       }}>
         <h2>演算方案</h2><ScenarioPicker active={scenarioIndex} onChoose={choose} />
         <div className="form-grid compact">
@@ -37,7 +39,8 @@ export default function Workbench() {
             onValue={value => setValues({ ...values, [field.key]: value })} />)}
         </div>
         <fieldset className="checklist"><legend>输入记录</legend>
-          {items.map(item => <label key={item.id}><input type="checkbox" checked={!excluded.includes(item.id)} onChange={() => toggle(item.id)} />{item.name}</label>)}
+          {corrected.map(item => <label key={item.id}><input type="checkbox" checked={!excluded.includes(item.id)} onChange={() => toggle(item.id)} />{item.name}
+            {item.values.role !== '需授粉' && <small className="muted"> 花期 {item.values.open}–{item.values.close} 日</small>}</label>)}
         </fieldset>
         <div className="actions"><Button primary type="submit" disabled={role === 'reader'}>{meta.action}</Button>
           {run && <Link className="app-link" to="/handoff">转到{meta.modules[3]}</Link>}

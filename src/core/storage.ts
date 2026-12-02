@@ -8,7 +8,11 @@ export function readState(): State | undefined {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
     if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
     if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
-    return data
+    return {
+      ...data,
+      corrections: Array.isArray(data.corrections) ? data.corrections : [],
+      ratifications: Array.isArray(data.ratifications) ? data.ratifications : [],
+    }
   } catch {
     return undefined
   }

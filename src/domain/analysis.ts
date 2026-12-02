@@ -37,9 +37,11 @@ export function evaluate(items: Item[], p: Parameters): Result {
   const findings: Finding[] = [
     ...plan.map(({ target, neighbors }): Finding => {
       const donor = neighbors[0]
+      const donorBloom = donor ? `供粉花期 ${donor.values.open}–${donor.values.close} 日，` : ''
       return {
         id: target.id, title: target.name, tone: donor ? 'good' : 'warn',
-        detail: donor ? `最近邻 ${donor.name}，间距 ${coordinateDistance(target, donor).toFixed(1)} m，重叠 ${overlappingDays(target, donor)} 日。` : '样本中没有同时满足品系、距离及花期要求的供粉点。',
+        detail: donor ? `最近邻 ${donor.name}，${donorBloom}间距 ${coordinateDistance(target, donor).toFixed(1)} m，重叠 ${overlappingDays(target, donor)} 日。`
+          : '样本中没有同时满足品系、距离及花期要求的供粉点。',
         value: donor ? `${neighbors.length} 个可用邻株` : '待补株',
       }
     }),

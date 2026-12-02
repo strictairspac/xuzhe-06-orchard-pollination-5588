@@ -53,6 +53,27 @@ html[data-industry="3"] .hero-figure { background: color-mix(in oklch, var(--acc
 .editor-title { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
 .checklist { max-height: 143px; overflow: auto; padding: 7px 10px; border: 1px solid var(--line); background: var(--bg); margin: 12px 0; }
 .checklist label { display: flex; align-items: center; gap: 7px; padding: 2px 0; font-size: 13px; }
+.intake-grid { display: grid; gap: 13px; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 14px; }
+.notice { margin: 12px 0 0; font-size: 14px; color: var(--good); }
+.chain-summary { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.chain-counts { font-size: 13px; color: var(--muted); }
+.chain-list { display: grid; gap: 16px; margin-top: 16px; }
+.chain-card { border: 1px solid var(--line); background: var(--bg); padding: 15px 17px; }
+.chain-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.chain-head small { margin-left: 9px; }
+.chain-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 12px 0; }
+.chain-facts div { background: var(--panel); padding: 9px 11px; border: 1px solid var(--line); }
+.chain-facts dt { font-size: 12px; color: var(--muted); }
+.chain-facts dd { margin: 2px 0 0; font: 600 14px var(--code); }
+.chain-alert { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 0; font-size: 13px; }
+.fork-block { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; }
+.fork-note { font-size: 13px; margin: 4px 0 0; }
+.fork-choices { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; padding-bottom: 6px; }
+.fork-choices label { display: flex; align-items: center; gap: 5px; }
+.chain-orders { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.chain-orders li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 6px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
+.chain-orders li > strong { min-width: 62px; }
+.chain-orders li .muted { font-size: 12px; }
 .result-stack { display: grid; gap: 19px; }
 .run-list { display: grid; gap: 8px; }
 .run-choice { text-align: left; display: grid; gap: 3px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); color: var(--fg); }
